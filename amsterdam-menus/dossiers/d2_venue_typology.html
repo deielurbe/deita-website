@@ -2243,6 +2243,7 @@ color: var(--ink);
 table, .table { border-color: var(--hairline); }
 .table > :not(caption) > * > * { background-color: transparent; }
 thead { border-bottom: 2px solid var(--hairline); }
+
 blockquote {
 border-left: 3px solid var(--hairline);
 color: var(--soft-ink);
@@ -2368,7 +2369,7 @@ color: var(--soft-ink);
 <p>Amsterdam’s restaurants cluster into <strong>14 empirical types</strong> built from nothing but their menus, and the most important fact about that typology is one we measured against ourselves: <strong>82% of it is tautological.</strong> Label each venue by its dominant concept family and you reproduce most of the clustering. That makes the typology valid <em>infrastructure</em> (the apples-to-apples strata the price analyses needed) rather than a <em>discovery</em>, and it is presented as exactly that.</p>
 <p>The genuine discovery lives in the half the clustering could not do alone: the <strong>café ecosystem</strong>, ~a third of the corpus, which refuses to organise by food family and organises instead along an <strong>occasion axis</strong> (morning coffee → lunch → borrel → evening dining), validated on four independent signals. Its deliverable is frozen: <strong>seven named café subtypes</strong> (brunchcafé, borrelcafé, koffie-lunchroom, eetcafé-grill, brasserie, broodjeszaak, allrounder) over a 311-venue population.</p>
 <p>Because confidence varies enormously across venues, every public claim is gated by a per-venue confidence artifact: <strong>345 anchored / 334 leaning / 92 weak / 144 no-concept</strong>. The specialist poles are rock-solid; the gradient middle is honestly soft.</p>
-<p>This dossier also serves as the <strong>formal M2 close</strong> (Stage-1 accepted 2026-06-08, café Stage-2 frozen 2026-06-12). The one originally-descoped acceptance criterion, the saturation/whitespace market-gap analysis, was <strong>revived and run for this dossier</strong> (2026-07-02, at the leader’s request): the saturation map is delivered below, and the whitespace shortlist came back a <strong>disciplined negative</strong>: every candidate gap is refuted by uncaptured venues in the full OSM universe, which at 4-in-10 coverage is itself the honest deliverable. Ratifying the close-out table closes M2.</p>
+<p>This dossier also serves as the <strong>formal M2 close</strong> (Stage-1 accepted 2026-06-08, café Stage-2 frozen 2026-06-12). The one originally-descoped acceptance criterion, the saturation/whitespace market-gap analysis, was <strong>revived and run for this dossier</strong> (2026-07-02, at my request): the saturation map is delivered below, and the whitespace shortlist came back a <strong>disciplined negative</strong>: every candidate gap is refuted by uncaptured venues in the full OSM universe, which at 4-in-10 coverage is itself the honest deliverable. Ratifying the close-out table closes M2.</p>
 </section>
 <section id="why-the-obvious-approaches-lie" class="level2">
 <h2 class="anchored" data-anchor-id="why-the-obvious-approaches-lie">Why the obvious approaches lie</h2>
@@ -2456,7 +2457,7 @@ Figure 3: The occasion map: the café population arranged on observable axes (d
 <p>Two methodological beats from Stage 2 deserve the record:</p>
 <ul>
 <li><strong>The allrounder is a label, not a cluster.</strong> The intuition said the generic open-late-serve-everything café is a native Amsterdam category. A joint menu × opening-hours clustering experiment was run with pre-committed judges to find it, and <strong>failed structurally</strong>: being a catch-all means sitting at the <em>centre</em> of the space, and a centroid-based method cannot carve out the middle. The category is real; it is assigned by rule (generic menu × open late), not discovered by geometry. Running the experiment and logging the failure is the difference between a rule-class and a rationalisation.</li>
-<li><strong>The final labels came from a human sitting, and the record shows why.</strong> All contested and weak assignments were walked venue-by-venue with the project leader; on the contested set, the model’s second-choice instrument beat the raw clustering (7 versus 2 of 13), and <em>neither</em> caught third options or the catch-all class. The frozen artifact records the basis per venue: 254 bootstrap-settled, 46 human-adjudicated, 7 by documented decree.</li>
+<li><strong>The final labels came from a human sitting, and the record shows why.</strong> All contested and weak assignments were walked venue-by-venue with me; on the contested set, the model’s second-choice instrument beat the raw clustering (7 versus 2 of 13), and <em>neither</em> caught third options or the catch-all class. The frozen artifact records the basis per venue: 254 bootstrap-settled, 46 human-adjudicated, 7 by documented decree.</li>
 <li><strong>A capture lesson ships inside the artifact.</strong> One venue’s three-item captured menu fragment anchored a confidently wrong subtype; the fix is a menu-size gate (<code>n_food_items</code>) carried in the artifact so downstream consumers can filter, because bootstrap confidence cannot detect capture incompleteness.</li>
 </ul>
 </section>
