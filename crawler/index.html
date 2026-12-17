@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>deita-research crawler | deita</title>
+  <meta name="description" content="What the deita-research crawler reads, why, who runs it, and how to keep it off your site.">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="deita-research crawler | deita">
+  <meta property="og:description" content="What the deita-research crawler reads, why, who runs it, and how to keep it off your site.">
+  <meta property="og:url" content="https://deita.eu/crawler/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://deita.eu/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="apple-touch-icon" href="../favicon.png">
+  <style>
+    /* Page-local: main.css resets list padding and has no code styles. */
+    .crawler h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .crawler h2:not(:first-child) { margin-top: 2.75rem; }
+    .crawler ul { max-width: var(--measure); color: var(--soft-ink); padding-left: 1.25rem; }
+    .crawler li + li { margin-top: 0.5rem; }
+    .crawler p + ul, .crawler ul + p, .crawler pre + p { margin-top: 1rem; }
+    .crawler code, .crawler pre { font-family: var(--font-mono); font-size: 0.9em; }
+    .crawler pre {
+      margin-block: 0.75rem;
+      padding: 0.9rem 1.1rem;
+      max-width: var(--measure);
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      color: var(--ink);
+      overflow-x: auto;
+    }
+    .crawler .updated { margin-top: 2.75rem; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="wordmark">deita</a>
+      <nav class="nav" id="nav">
+        <a href="../services.html" class="nav-link">Services</a>
+        <a href="../about.html" class="nav-link">About</a>
+        <a href="mailto:dei@deita.eu" class="btn btn-primary nav-cta">Email me</a>
+      </nav>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-compact">
+      <div class="container">
+        <p class="eyebrow">Crawler · <a href="#nl" lang="nl">Nederlands</a></p>
+        <h1>deita-research</h1>
+        <p class="hero-lead">If deita-research shows up in your server logs, this page says what it reads, why, who runs it, and how to keep it off your site.</p>
+      </div>
+    </section>
+
+    <section class="section crawler" id="en">
+      <div class="container container-text">
+        <h2>Who runs it, and why</h2>
+        <p>I do. I'm Dei M. Elurbe, and deita is my one-person practice in Amsterdam. Nobody commissioned it; it's my own project.</p>
+        <p>I'm studying what Amsterdam's restaurants, cafés, pubs and bars say about themselves on their own websites: what they serve, at what price, and which brands and producers they name. From each site I keep facts, such as a dish, a drink and its price. I use them to build and test a way of comparing venues, and the result is a sample of my own work.</p>
+        <p>I don't republish or sell your menu text, and the list of sites read stays private. If the purpose changes, for instance if this work is ever paid for, or results that name venues are shown to someone else, this page will say so before it happens.</p>
+
+        <h2>How to keep it off your site</h2>
+        <p>Either of these is enough, and you don't need to give a reason.</p>
+        <ul>
+          <li>Add these two lines to your robots.txt:
+<pre>User-agent: deita-research
+Disallow: /</pre></li>
+          <li>Or email <a href="mailto:info@deita.eu">info@deita.eu</a> with your site's address.</li>
+        </ul>
+        <p>After that the crawler never requests your site again, and I delete whatever it collected from it.</p>
+
+        <h2>What it reads</h2>
+        <p>The websites of restaurants, cafés, pubs and bars in Amsterdam, mainly as listed on OpenStreetMap. On each site: the homepage, and the pages and documents that carry a menu (food, drinks, wine). It stays on the venue's own domain, so a menu hosted on a booking, delivery or document platform is not read. Most sites are read once; some are read again while the method is being tested. It does not come back on a schedule.</p>
+        <p>It downloads no image files on their own. It keeps a screenshot of each page it reads, so that a menu published only as an image can be read too. Only the homepage screenshot may also be read for words that describe the place, such as its style or setting.</p>
+        <p>It never reads anything behind a login, a paywall or a CAPTCHA, never fills in or submits a form, and leaves alone pages about people (team pages, vacancies), guest reviews and social media.</p>
+
+        <h2>How it behaves</h2>
+        <ul>
+          <li>It says who it is: its user agent contains deita-research and the address of this page.</li>
+          <li>It asks for one page at a time per site, at least two seconds apart, and it slows down or leaves when your server says it is busy.</li>
+          <li>It obeys your robots.txt: the rules for deita-research and the rules for all crawlers (<code>*</code>).</li>
+          <li>If your site shuts out AI crawlers, it takes that as a no for itself as well. The signals it checks are listed at the bottom of this page.</li>
+          <li>If it is blocked or shown a challenge page, it takes that as a refusal: it leaves, and it never tries again under another name.</li>
+        </ul>
+
+        <h2>Personal data</h2>
+        <p>The crawler isn't looking for personal data. A name or a photo that happens to sit on a page, such as a chef's name or people in a photo on your homepage, is never copied into a table, and no face is recognised.</p>
+        <p>What it collects is read for me by a language model from Anthropic, used through its API. Anthropic does not train its models on it, and deletes it within 30 days unless its systems flag it as breaking its usage policy or the law requires longer. I delete each batch from Anthropic's side as soon as the results are back. The model runs in the United States, outside the EU, and what is sent to it is stored there, under Anthropic's data processing addendum, which brings in the EU's standard contractual clauses where the law requires them.</p>
+        <p>I am responsible for this data (the controller, in GDPR terms) and process it on the basis of legitimate interest. You can ask me what I hold from your site, have it deleted, or object, at <a href="mailto:info@deita.eu">info@deita.eu</a>. You can also complain to the Dutch data protection authority, the <a href="https://autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener">Autoriteit Persoonsgegevens</a>.</p>
+
+        <h2>What is kept, and for how long</h2>
+        <p>Copies of the pages, screenshots included, are deleted by 31 March 2027 at the latest. The facts taken from them (dishes, drinks, prices, the brands named) are kept.</p>
+
+        <h2>For web developers</h2>
+        <p>Before it reads a page, the crawler checks the following. Each one counts as a refusal for the whole site:</p>
+        <ul>
+          <li>rules in robots.txt that shut out named AI crawlers (GPTBot, CCBot, ClaudeBot and the like), even where deita-research is not named;</li>
+          <li>a <code>Content-Signal</code> or <code>Content-Usage</code> line that applies to it, in robots.txt or in a response header, with <code>ai-input=no</code>, <code>ai-use=n</code> or <code>use=immediate</code>;</li>
+          <li>a W3C TDM reservation: <code>/.well-known/tdmrep.json</code>, the <code>tdm-reservation: 1</code> header, or the <code>tdm-reservation</code> meta tag;</li>
+          <li>an <code>ai.txt</code> file that disallows anything;</li>
+          <li><code>noai</code> or <code>noimageai</code> in an <code>X-Robots-Tag</code> header or a robots meta tag.</li>
+        </ul>
+        <p>A line that refuses only AI training (such as <code>ai-train=no</code>) is logged but does not count as a refusal, because nothing is trained on your pages. To keep this crawler out, use one of the signals above or the robots.txt lines higher up this page.</p>
+        <p>If robots.txt returns a server error or no answer, the site is skipped. A <code>Crawl-delay</code> is obeyed. If a page turns out to carry a reservation only after it was fetched (a meta tag), that page is deleted at once and the site is skipped from then on.</p>
+        <p>You may see two visits. The first asks only for robots.txt and the files named above; the pages are read later, and only if nothing refused.</p>
+      </div>
+    </section>
+
+    <section class="section crawler" id="nl" lang="nl">
+      <div class="container container-text">
+        <p class="eyebrow">Nederlands</p>
+        <h2>Over deita-research</h2>
+        <p>Zie je deita-research in de logbestanden van je server? Hier lees je wat hij leest, waarom, wie hem draait en hoe je hem van je site weert.</p>
+
+        <h2>Wie hem draait, en waarom</h2>
+        <p>Dat doe ik. Ik ben Dei M. Elurbe, en deita is mijn eenmanszaak in Amsterdam. Niemand heeft hier opdracht voor gegeven; het is mijn eigen project.</p>
+        <p>Ik onderzoek wat restaurants, cafés, kroegen en bars in Amsterdam op hun eigen website over zichzelf vertellen: wat ze serveren, tegen welke prijs, en welke merken en producenten ze noemen. Van elke site bewaar ik feiten, zoals een gerecht, een drankje en de prijs ervan. Daarmee bouw en test ik een manier om zaken met elkaar te vergelijken, en het resultaat is een voorbeeld van mijn eigen werk.</p>
+        <p>Ik publiceer of verkoop je menuteksten niet, en de lijst met gelezen sites blijft privé. Verandert het doel, bijvoorbeeld omdat er ooit voor dit werk betaald wordt of omdat resultaten met namen van zaken aan iemand anders getoond worden, dan staat dat eerst op deze pagina.</p>
+
+        <h2>Zo houd je hem van je site</h2>
+        <p>Eén van deze twee is genoeg, en je hoeft geen reden te geven.</p>
+        <ul>
+          <li>Zet deze twee regels in je robots.txt:
+<pre>User-agent: deita-research
+Disallow: /</pre></li>
+          <li>Of mail het adres van je site naar <a href="mailto:info@deita.eu">info@deita.eu</a>.</li>
+        </ul>
+        <p>Daarna vraagt de crawler je site nooit meer op, en verwijder ik alles wat hij ervan verzameld heeft.</p>
+
+        <h2>Wat hij leest</h2>
+        <p>De websites van restaurants, cafés, kroegen en bars in Amsterdam, grotendeels zoals ze op OpenStreetMap staan. Per site: de homepage, en de pagina's en documenten met een kaart (eten, drinken, wijn). Hij blijft op het eigen domein van de zaak, dus een kaart op een platform voor reserveren, bezorgen of documenten wordt niet gelezen. De meeste sites worden één keer gelezen; sommige nog eens terwijl de methode getest wordt. Hij komt niet periodiek terug.</p>
+        <p>Hij downloadt geen losse afbeeldingen. Van elke pagina die hij leest, bewaart hij een schermafbeelding, zodat ook een kaart die alleen als afbeelding online staat, gelezen kan worden. Alleen de schermafbeelding van de homepage kan daarnaast gelezen worden op woorden die de zaak beschrijven, zoals de stijl of de inrichting.</p>
+        <p>Hij leest nooit iets achter een login, een betaalmuur of een CAPTCHA, vult nooit een formulier in en verstuurt niets, en laat pagina's over mensen (teampagina's, vacatures), gastrecensies en sociale media met rust.</p>
+
+        <h2>Hoe hij zich gedraagt</h2>
+        <ul>
+          <li>Hij zegt wie hij is: zijn user agent bevat deita-research en het adres van deze pagina.</li>
+          <li>Hij vraagt per site één pagina tegelijk op, met minstens twee seconden ertussen, en remt af of vertrekt als je server aangeeft dat het druk is.</li>
+          <li>Hij volgt je robots.txt: de regels voor deita-research en de regels voor alle crawlers (<code>*</code>).</li>
+          <li>Houdt je site AI-crawlers buiten, dan vat hij dat ook voor zichzelf op als een nee. Onderaan deze pagina staat welke signalen hij controleert.</li>
+          <li>Wordt hij geblokkeerd of krijgt hij een controlepagina te zien, dan geldt dat als weigering: hij vertrekt en probeert het nooit opnieuw onder een andere naam.</li>
+        </ul>
+
+        <h2>Persoonsgegevens</h2>
+        <p>De crawler zoekt geen persoonsgegevens. Een naam of foto die toevallig op een pagina staat, zoals de naam van een chef of mensen op een foto op je homepage, wordt nooit in een tabel overgenomen, en er worden geen gezichten herkend.</p>
+        <p>Wat hij verzamelt, wordt voor mij gelezen door een taalmodel van Anthropic, via de API. Anthropic traint zijn modellen er niet op, en verwijdert het binnen 30 dagen, tenzij zijn systemen het markeren als in strijd met zijn gebruiksbeleid of de wet een langere bewaartermijn vereist. Ik verwijder elke batch bij Anthropic zodra de resultaten binnen zijn. Het model draait in de Verenigde Staten, buiten de EU, en wat het krijgt, wordt daar opgeslagen, onder de verwerkersovereenkomst van Anthropic, die de standaardcontractbepalingen van de EU van toepassing maakt waar de wet dat vereist.</p>
+        <p>Ik ben verantwoordelijk voor deze gegevens (de verwerkingsverantwoordelijke, in de termen van de AVG) en verwerk ze op grond van gerechtvaardigd belang. Via <a href="mailto:info@deita.eu">info@deita.eu</a> kun je vragen wat ik van je site heb, het laten verwijderen of bezwaar maken. Je kunt ook een klacht indienen bij de <a href="https://autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener">Autoriteit Persoonsgegevens</a>.</p>
+
+        <h2>Wat bewaard blijft, en hoe lang</h2>
+        <p>Kopieën van de pagina's, schermafbeeldingen inbegrepen, worden uiterlijk op 31 maart 2027 verwijderd. De feiten die eruit gehaald zijn (gerechten, drankjes, prijzen, genoemde merken) blijven bewaard.</p>
+
+        <h2>Voor webbouwers</h2>
+        <p>Voordat hij een pagina leest, controleert de crawler het volgende. Elk van deze signalen geldt als weigering voor de hele site:</p>
+        <ul>
+          <li>regels in robots.txt die AI-crawlers bij naam buitensluiten (GPTBot, CCBot, ClaudeBot en dergelijke), ook als deita-research niet genoemd wordt;</li>
+          <li>een regel <code>Content-Signal</code> of <code>Content-Usage</code> die voor hem geldt, in robots.txt of in een response-header, met <code>ai-input=no</code>, <code>ai-use=n</code> of <code>use=immediate</code>;</li>
+          <li>een W3C-TDM-voorbehoud: <code>/.well-known/tdmrep.json</code>, de header <code>tdm-reservation: 1</code> of de metatag <code>tdm-reservation</code>;</li>
+          <li>een bestand <code>ai.txt</code> dat iets verbiedt;</li>
+          <li><code>noai</code> of <code>noimageai</code> in een header <code>X-Robots-Tag</code> of in een robots-metatag.</li>
+        </ul>
+        <p>Een regel die alleen AI-training weigert (zoals <code>ai-train=no</code>) wordt vastgelegd, maar geldt niet als weigering, omdat er niets op je pagina's getraind wordt. Wil je deze crawler buiten houden, gebruik dan een van de signalen hierboven of de regels voor robots.txt hoger op deze pagina.</p>
+        <p>Geeft robots.txt een serverfout of geen antwoord, dan wordt de site overgeslagen. Een <code>Crawl-delay</code> wordt gevolgd. Blijkt een pagina pas na het ophalen een voorbehoud te bevatten (een metatag), dan wordt die pagina meteen verwijderd en wordt de site vanaf dat moment overgeslagen.</p>
+        <p>Je kunt twee bezoeken zien. Bij het eerste vraagt hij alleen robots.txt en de bestanden hierboven op; de pagina's worden later gelezen, en alleen als niets weigerde.</p>
+
+        <p class="updated">Last updated / laatst bijgewerkt: 17 December 2026.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="wordmark">deita</span>
+      <nav class="footer-links">
+        <a href="mailto:dei@deita.eu">dei@deita.eu</a>
+        <a href="https://www.linkedin.com/in/deimelurbe/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="/amsterdam-menus/">Amsterdam menus</a>
+        <a href="../privacy.html">Privacy</a>
+      </nav>
+      <span class="footer-copy">© 2026 deita · the practice of Dei M. Elurbe</span>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script data-goatcounter="https://deita.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
